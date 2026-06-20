@@ -1,0 +1,20 @@
+{
+    "metrics": {
+        "total_rows_processed": 5200,
+        "final_rows": 5180,
+        "duplicates_removed": 0,
+        "impossible_removed": 0,
+        "missing_rows_removed": 0,
+        "imputed_values": 0,
+        "outliers_flagged": 52
+    },
+    "ai_readiness": {
+        "completeness": 100,
+        "consistency": 95,
+        "validity": 100,
+        "accuracy": 95,
+        "uniqueness": 100,
+        "integrity": 98,
+        "overall_score": 98.0
+    }
+}

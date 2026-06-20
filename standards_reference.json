@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "purpose": "Verified water quality thresholds collected from primary regulatory and scientific sources. This is the cited foundation used to build the rule-engine that labels the synthetic ML dataset. No row in this file is fabricated; every value traces to a named source below.",
+    "compiled_date": "2026-06-20",
+    "compiled_for": "ESP32 IoT water quality classification project (Kota Pasuruan), CITE UP 2026 / Lomba Unper",
+    "parameters_covered": ["pH", "turbidity_ntu", "tds_ppm", "temperature_c", "water_level_cm"],
+    "important_note": "water_level_cm has NO universal water-quality standard — it is a flood/hydrological risk parameter, not a potability parameter. It is handled separately in the rule-engine as a hazard modifier, not a quality-classification input. This is noted explicitly so the dataset doesn't misrepresent literature that doesn't exist."
+  },
+
+  "ph": {
+    "WHO_GDWQ_4th_edition": {
+      "source": "WHO Guidelines for Drinking-water Quality, 4th edition incl. 1st & 2nd addenda (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240045064",
+      "value": "No health-based guideline value, but WHO recommends maintaining pH in the range that does not interfere with disinfection efficacy and pipe corrosion control; commonly operationalized as 6.5-8.5",
+      "confidence": "high - primary regulatory document"
+    },
+    "US_EPA_secondary_standard": {
+      "source": "US EPA National Secondary Drinking Water Regulations",
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+      "value_range": [6.5, 8.5],
+      "note": "Secondary (aesthetic) standard, not enforceable but widely used as the practical safe band",
+      "confidence": "high - primary regulatory document"
+    },
+    "Permenkes_RI_32_2017_air_bersih": {
+      "source": "Peraturan Menteri Kesehatan RI No. 32 Tahun 2017 tentang Standar Baku Mutu Kesehatan Lingkungan dan Persyaratan Kesehatan Air",
+      "value_range": [6.5, 8.5],
+      "applies_to": "air bersih (clean/hygiene-sanitation water, Indonesia)",
+      "confidence": "high - primary Indonesian regulation, cross-confirmed by multiple journal citations (Univ. Sorong well-water study, Magelang springwater study)"
+    },
+    "field_study_examples": [
+      {"value": 7.8, "context": "Mata air Hutan Bambu, met clean-water standard", "source": "journal.pubmedia.id JILK 2023, Permenkes 32/2017 study"},
+      {"value_range": [4.7, 6.0], "context": "Sumur gali Kampung Rawa Sugi, Sorong - FAILED standard (acidic)", "source": "ejournal.um-sorong.ac.id JIMATS 2024"},
+      {"value": 5, "context": "Sumur gali near TPA Palembang - FAILED standard", "source": "jurnal.radenfatah.ac.id Al-Kimia 2019"}
+    ]
+  },
+
+  "turbidity_ntu": {
+    "US_EPA_filtered_systems": {
+      "source": "US EPA National Primary Drinking Water Regulations / 40 CFR Part 141",
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+      "value": "Must not exceed 1 NTU at any time (conventional/direct filtration); 95% of monthly samples must be \u22640.3 NTU; absolute ceiling 5 NTU for unfiltered/alternative systems",
+      "confidence": "high - primary regulatory document"
+    },
+    "Permenkes_32_2017_air_bersih": {
+      "value_max": 25,
+      "unit": "NTU",
+      "applies_to": "air bersih (Indonesia, hygiene/sanitation grade, NOT drinking grade)",
+      "source": "confirmed across two independent journal citations (Transmigrasi Prafi study, dlh.magetan.go.id)",
+      "confidence": "high",
+      "note": "This is notably looser than EPA's 1 NTU because Indonesian 'air bersih' standard targets hygiene/sanitation use, not direct drinking water (which falls under separate Kepmenkes 492/2010 / SNI 01-3553-2006)"
+    },
+    "BIS_India_reference": {
+      "value_ideal": 1,
+      "value_max_exceptional": 5,
+      "source": "BIS, cited via WaterAid blog (secondary, included for cross-reference only, not primary)",
+      "confidence": "medium - secondary source"
+    },
+    "field_study_examples": [
+      {"value": 0.9, "context": "Mata air Hutan Bambu - met standard", "source": "JILK 2023"},
+      {"value": 34.9, "context": "Air baku Sungai Kapuas (raw river intake) - exceeded PP 22/2021 Kelas I", "source": "Jurnal Teknologi Lingkungan Lahan Basah 2023"},
+      {"value": 23.52, "context": "Post-treatment IPA Mukok output - still non-compliant", "source": "Jurnal Teknologi Lingkungan Lahan Basah 2023"}
+    ]
+  },
+
+  "tds_ppm": {
+    "WHO_classification": {
+      "source": "WHO TDS classification, cited via AMPAC USA technical guide (secondary aggregator of WHO figures)",
+      "excellent_below": 300,
+      "good_below": 600,
+      "poor_above": 900,
+      "unacceptable_above": 1200,
+      "confidence": "medium-high - figures are consistent with widely-cited WHO TDS bands but sourced via secondary aggregator; treat as directionally reliable"
+    },
+    "Permenkes_32_2017_air_bersih": {
+      "value_max": 300,
+      "unit": "mg/L (ppm)",
+      "source": "journal.pubmedia.id JILK 2023, citing Permenkes 32/2017 directly",
+      "confidence": "high - primary Indonesian regulation"
+    },
+    "PP_22_2021_river_class_TDS_estuary": {
+      "value_by_class_mgL": {"kelas_1": 40, "kelas_2": 50, "kelas_3": 100, "kelas_4": 400},
+      "note": "These are estuary/muara TDS limits by river class under PP No. 22/2021 Lampiran VI; freshwater river TDS limits differ by parameter table",
+      "source": "PP No. 22 Tahun 2021 Lampiran VI, scribd-hosted official lampiran text",
+      "confidence": "high - primary Indonesian regulation"
+    },
+    "field_study_examples": [
+      {"value": 79, "context": "Mata air Hutan Bambu - met <300 standard", "source": "JILK 2023"},
+      {"value": 3182, "context": "Sumur gali near TPA Palembang - severely exceeded standard", "source": "Al-Kimia 2019"}
+    ],
+    "common_sensor_hardware_range": {
+      "note": "Typical low-cost analog TDS sensor modules (e.g. Gravity TDS, used in ESP32 builds) report 0-1000 ppm with ~10% FS accuracy at 25C",
+      "source": "how2electronics.com ESP32 TDS project documentation"
+    }
+  },
+
+  "water_level_cm": {
+    "_no_universal_quality_standard": true,
+    "note": "Water level/depth is a hydrological and flood-risk parameter, not a potability/pollution parameter. No WHO/EPA/Permenkes water QUALITY standard assigns a 'safe range' to it. For an IoT flood-context project (Kota Pasuruan), it should be modeled as a separate hazard signal (e.g. percentage of sensor's max range, with thresholds set by the local drainage/river context, not by water-quality literature) rather than folded into the pollution classification rules. Project teams commonly set site-specific thresholds (e.g. 'siaga 1/2/3' flood alert levels used by Indonesian BPBD) rather than a literature-derived universal number.",
+    "indonesian_flood_alert_convention": {
+      "source": "Common BPBD/PUPR practice for river gauge stations (siaga system) - referenced generally, not a fixed numeric standard since thresholds are site-specific per river cross-section",
+      "confidence": "contextual only - not a fixed numeric literature value, do not treat as authoritative for non-Pasuruan-calibrated sensors"
+    }
+  },
+
+  "temperature_c": {
+    "Permenkes_32_2017": {
+      "value": "Deviation from ambient air temperature (\u00b1 a few \u00b0C), not an absolute number",
+      "source": "PP 22/2021 and Permenkes both define temperature criteria as DEVIATION from natural/ambient temperature, not a fixed absolute threshold",
+      "confidence": "high"
+    },
+    "PP_22_2021": {
+      "value": "Dev 3 (deviation of max 3\u00b0C from natural conditions) across river classes 1-4",
+      "source": "PP No. 22 Tahun 2021 Lampiran VI"
+    },
+    "practical_tropical_baseline": {
+      "note": "For Indonesian surface/ground water (Pasuruan climate context), typical unpolluted baseline is approximately 24-30\u00b0C; values significantly outside this band (thermal discharge, industrial effluent) are a pollution indicator per the deviation principle above, not an absolute fixed band",
+      "confidence": "medium - derived/contextual, not a single cited fixed number"
+    }
+  },
+
+  "indonesian_river_class_system_PP_22_2021": {
+    "source": "PP No. 22 Tahun 2021 tentang Penyelenggaraan Perlindungan dan Pengelolaan Lingkungan Hidup, Lampiran VI",
+    "url_primary": "https://jdih.setkab.go.id/PUUdoc/176367/Lampiran_VI_Salinan_PP_Nomor_22_Tahun_2021.pdf",
+    "classes": {
+      "kelas_1": "Air baku air minum (raw drinking water source) and other uses requiring the same quality",
+      "kelas_2": "Rekreasi air, budidaya ikan air tawar, peternakan, irigasi pertanaman",
+      "kelas_3": "Budidaya ikan air tawar, peternakan, irigasi (lower quality tier than Kelas 2)",
+      "kelas_4": "Irigasi pertanaman and other uses requiring this minimum quality only"
+    },
+    "confidence": "high - primary Indonesian environmental regulation, this is the correct standard for raw/environmental water sources like rivers in Kota Pasuruan, as distinct from Permenkes 32/2017 which governs treated 'air bersih' for hygiene/sanitation"
+  },
+
+  "wqi_methodology_note": {
+    "note": "A composite 0-100 quality_score requires a Water Quality Index (WQI) formula. The most common peer-reviewed approaches are NSF-WQI (weighted arithmetic) and CCME-WQI. This dataset uses a simplified weighted-deviation scoring approach (documented in classification_rules.json) calibrated against the thresholds above, NOT a literal NSF-WQI (which requires DO, BOD, fecal coliform, nitrates, and phosphates not measured by this ESP32 sensor stack). This is disclosed so the scoring is not misrepresented as a validated published WQI formula.",
+    "confidence_disclosure": "The scoring formula itself is original synthesis by Claude calibrated to the cited thresholds, not an independently published/peer-reviewed formula. Treat quality_score as an engineered training label, not a scientific instrument reading."
+  }
+}
